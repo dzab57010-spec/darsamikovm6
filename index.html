@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Школа Алгоритмика</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= ЭКРАН ВХОДА ================= -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h1>Школа <span class="accent-text">Алгоритмика</span></h1>
+    <p>Введите своё имя, чтобы войти на сайт</p>
+    <input id="nameInput" type="text" placeholder="Ваше имя" autocomplete="off">
+    <button id="enterBtn">Войти</button>
+    <div class="error" id="error"></div>
+  </div>
+</div>
+
+<!-- ================= ОСНОВНОЙ САЙТ ================= -->
+<div id="site" class="hidden">
+
+  <header>
+    <div class="logo">Школа <span>Алгоритмика</span></div>
+
+    <div class="header-right">
+      <nav>
+        <button class="nav-btn active" data-page="page1">О школе</button>
+        <button class="nav-btn" data-page="page2">Учитель</button>
+      </nav>
+      <button id="themeBtn">🌙 Тёмная тема</button>
+    </div>
+  </header>
+
+  <!-- ---------- ПРИВЕТСТВИЕ + БОЛЬШОЙ ЗАГОЛОВОК ---------- -->
+  <section class="welcome-hero">
+    <span id="greeting" class="greeting"></span>
+    <h1 class="welcome-title">Добро пожаловать на сайт Алгоритмики</h1>
+  </section>
+
+  <main>
+
+    <!-- ---------- СТРАНИЦА 1: О ШКОЛЕ ---------- -->
+    <section id="page1" class="page">
+      <h2>Что преподают в школе «Алгоритмика»</h2>
+      <p class="subtitle">
+        Мы учим детей и подростков современным digital-профессиям: от первых шагов
+        в программировании до создания собственных игр и нейросетей.
+        Каждый курс — это практика, проекты и реальный результат.
+      </p>
+
+      <div class="courses">
+
+        <div class="course">
+          <div class="icon">🎮</div>
+          <h3>Гейм-дизайн</h3>
+          <p>Придумываем игровые миры, механики и уровни. Учимся делать игры,
+             в которые интересно играть другим.</p>
+        </div>
+
+        <div class="course">
+          <div class="icon">🤖</div>
+          <h3>Искусственный интеллект</h3>
+          <p>Разбираемся, как работают нейросети, обучаем свои модели
+             и создаём умных помощников.</p>
+        </div>
+
+        <div class="course">
+          <div class="icon">🐍</div>
+          <h3>Python Старт</h3>
+          <p>Первый шаг в программировании: переменные, циклы, функции
+             и первые собственные программы на Python.</p>
+        </div>
+
+        <div class="course">
+          <div class="icon">🚀</div>
+          <h3>Python Про</h3>
+          <p>Продвинутый уровень: ООП, работа с библиотеками, Telegram-боты
+             и настоящие проекты для портфолио.</p>
+        </div>
+
+        <div class="course">
+          <div class="icon">💻</div>
+          <h3>Создание сайтов</h3>
+          <p>HTML, CSS и JavaScript — от простой страницы до современного
+             адаптивного сайта с анимациями.</p>
+        </div>
+
+        <div class="course">
+          <div class="icon">🇬🇧</div>
+          <h3>Английский язык</h3>
+          <p>Технический английский для программистов: документация,
+             чтение кода и общение с коллегами по всему миру.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---------- СТРАНИЦА 2: УЧИТЕЛЬ ---------- -->
+    <section id="page2" class="page hidden">
+      <div class="teacher-card">
+        <div class="avatar">Т</div>
+        <div class="teacher-info">
+          <h2>Турпал</h2>
+          <div class="teacher-role">Преподаватель алгоритмики</div>
+          <p>
+            Турпал — наставник школы «Алгоритмика». Он объясняет сложные вещи
+            простым языком и помогает каждому ученику поверить в свои силы.
+          </p>
+          <p>
+            На его занятиях ребята не просто пишут код, а учатся думать
+            как настоящие программисты: разбивать задачу на шаги, находить
+            ошибки и доводить проект до готового результата.
+          </p>
+          <div class="skills">
+            <span class="skill">Алгоритмы</span>
+            <span class="skill">Python</span>
+            <span class="skill">Логика</span>
+            <span class="skill">Разработка игр</span>
+            <span class="skill">Проектная работа</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* ---------- Элементы ---------- */
+  const loginScreen = document.getElementById('loginScreen');
+  const site        = document.getElementById('site');
+  const nameInput   = document.getElementById('nameInput');
+  const enterBtn    = document.getElementById('enterBtn');
+  const errorBox    = document.getElementById('error');
+  const greeting    = document.getElementById('greeting');
+  const themeBtn    = document.getElementById('themeBtn');
+  const navBtns     = document.querySelectorAll('.nav-btn');
+
+  /* ---------- Вход по имени ---------- */
+  function enterSite() {
+    const name = nameInput.value.trim();
+
+    if (name === '') {
+      errorBox.textContent = 'Пожалуйста, введите своё имя 🙂';
+      return;
+    }
+
+    errorBox.textContent = '';
+    greeting.textContent = 'Добро пожаловать, ' + name + '!';
+    loginScreen.classList.add('hidden');
+    site.classList.remove('hidden');
+  }
+
+  enterBtn.addEventListener('click', enterSite);
+
+  nameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') enterSite();
+  });
+
+  /* ---------- Переключение страниц ---------- */
+  navBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      document.querySelectorAll('.page').forEach(function (p) {
+        p.classList.add('hidden');
+      });
+      document.getElementById(btn.dataset.page).classList.remove('hidden');
+    });
+  });
+
+  /* ---------- Тёмная / светлая тема ---------- */
+  themeBtn.addEventListener('click', function () {
+    document.body.classList.toggle('dark');
+
+    if (document.body.classList.contains('dark')) {
+      themeBtn.textContent = '☀️ Светлая тема';
+    } else {
+      themeBtn.textContent = '🌙 Тёмная тема';
+    }
+  });
+</script>
+
+</body>
+</html>
