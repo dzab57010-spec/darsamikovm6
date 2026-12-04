@@ -1,0 +1,326 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;              /* белый фон */
+  --card: #f5f6f8;
+  --text: #1a1a1a;
+  --muted: #5f6368;
+  --border: #e3e4e8;
+  --accent: #2f80ed;
+  --cyan: #00b4ff;            /* голубой цвет при наведении */
+  --shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+
+body.dark {
+  --bg: #2b2b2b;              /* тёмно-серый фон */
+  --card: #383838;
+  --text: #f2f2f2;
+  --muted: #b5b5b5;
+  --border: #4a4a4a;
+  --accent: #4d9fff;
+  --shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background .3s ease, color .3s ease;
+}
+
+.hidden { display: none !important; }
+
+.accent-text { color: var(--accent); }
+
+/* ================= ЭКРАН ВХОДА ================= */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.login-card h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+#nameInput {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+
+#nameInput:focus { border-color: var(--accent); }
+
+#enterBtn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: opacity .2s, transform .1s;
+}
+
+#enterBtn:hover { opacity: .9; }
+#enterBtn:active { transform: scale(.98); }
+
+.error {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+/* ================= ШАПКА ================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--accent); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+nav { display: flex; gap: 8px; }
+
+.nav-btn {
+  padding: 9px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.nav-btn:hover { color: var(--text); border-color: var(--accent); }
+
+.nav-btn.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#themeBtn {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+#themeBtn:hover { border-color: var(--accent); }
+
+/* ================= БЛОК ПРИВЕТСТВИЯ ================= */
+.welcome-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 34px 32px 10px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* "Добро пожаловать, Имя!" — слева */
+.greeting {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Большой заголовок — рядом, справа от приветствия.
+   При наведении становится голубым. */
+.welcome-title {
+  font-size: 34px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.welcome-title:hover {
+  color: var(--cyan);          /* голубой при наведении */
+}
+
+/* ================= КОНТЕНТ ================= */
+main { max-width: 1100px; margin: 0 auto; padding: 20px 32px 70px; }
+
+.page { animation: fade .35s ease; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.page .subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 750px;
+}
+
+/* Карточки курсов */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.course {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform .2s, box-shadow .2s, background .3s, border-color .3s;
+}
+
+.course:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.course .icon { font-size: 34px; line-height: 1; }
+
+.course h3 { margin: 14px 0 8px; font-size: 18px; }
+
+.course p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* Страница учителя */
+.teacher-card {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 54px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.teacher-info { flex: 1; min-width: 240px; }
+
+.teacher-info h2 { font-size: 28px; margin-bottom: 6px; }
+
+.teacher-role {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.teacher-info p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.skill {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 700px) {
+  header { padding: 14px 18px; }
+  .header-right { width: 100%; justify-content: space-between; }
+  .welcome-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 24px 18px 6px;
+  }
+  .greeting { white-space: normal; }
+  .welcome-title { font-size: 26px; }
+  main { padding: 16px 18px 60px; }
+  .page h2 { font-size: 24px; }
+  .teacher-card { padding: 22px; }
+}
